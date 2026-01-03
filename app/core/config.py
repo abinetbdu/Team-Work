@@ -1,37 +1,33 @@
+"""
+Configuration settings
+"""
+import os
 from pydantic_settings import BaseSettings
-from typing import List, Optional
+from typing import Optional
 
 class Settings(BaseSettings):
-    # CyberGuard Configuration
-    PROJECT_NAME: str = "CyberGuard"
-    VERSION: str = "1.0.0"
+    # API
     API_V1_STR: str = "/api/v1"
+    PROJECT_NAME: str = "CyberGuard"
     
-    # Monitoring Settings
-    DEFAULT_CHECK_INTERVAL: int = 300
-    REQUEST_TIMEOUT: int = 30
-    MAX_REDIRECTS: int = 5
-    USER_AGENT: str = "CyberGuard-Monitor/1.0"
+    # Database
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/cyberguard")
     
-    # Alerting
-    ALERT_WEBHOOK_URL: Optional[str] = None
-    SLACK_WEBHOOK_URL: Optional[str] = None
-    ALERT_EMAILS: List[str] = []
+    # Monitoring
+    MONITORING_INTERVAL: int = 300  # 5 minutes
+    ALERT_THRESHOLD: float = 0.8
     
-    # Security
-    SECRET_KEY: str = "change-in-production"
-    ALGORITHM: str = "HS256"
+    # Email
+    SMTP_SERVER: str = os.getenv("SMTP_SERVER", "smtp.gmail.com")
+    SMTP_PORT: int = int(os.getenv("SMTP_PORT", 587))
+    SMTP_USER: str = os.getenv("SMTP_USER", "")
+    SMTP_PASSWORD: str = os.getenv("SMTP_PASSWORD", "")
     
-    # CORS
-    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000"]
-    
-    # Performance
-    MAX_CONCURRENT_CHECKS: int = 10
-    RETRY_ATTEMPTS: int = 3
-    RETRY_DELAY: int = 5
+    # ML/DL
+    ML_MODEL_PATH: str = "models/anomaly_detector.pkl"
+    DL_MODEL_PATH: str = "models/threat_classifier.h5"
     
     class Config:
         env_file = ".env"
-        case_sensitive = True
 
 settings = Settings()
